@@ -1,0 +1,82 @@
+/*
+ * Sistema visual pixel art. Paleta de 16 colores (basada en Sweetie 16).
+ * Usa SIEMPRE estas variables; no introduzcas colores sueltos.
+ */
+:root {
+  --c-ink: #1a1c2c;
+  --c-plum: #5d275d;
+  --c-red: #b13e53;
+  --c-orange: #ef7d57;
+  --c-gold: #ffcd75;
+  --c-lime: #a7f070;
+  --c-green: #38b764;
+  --c-teal: #257179;
+  --c-night: #29366f;
+  --c-deep: #3b5dc9;
+  --c-sky: #41a6f6;
+  --c-ice: #73eff7;
+  --c-paper: #f4f4f4;
+  --c-mist: #94b0c2;
+  --c-slate: #566c86;
+  --c-stone: #333c57;
+
+  /* Roles semánticos */
+  --bg: var(--c-ink);
+  --surface: var(--c-stone);
+  --surface-raised: var(--c-slate);
+  --text: var(--c-paper);
+  --text-muted: var(--c-mist);
+  --accent: var(--c-gold);
+  --primary: var(--c-deep);
+  --danger: var(--c-red);
+  --ok: var(--c-green);
+  --warn: var(--c-orange);
+
+  /* Unidad de píxel: todo se mide en múltiplos */
+  --px: 4px;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-data: 'Inter', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-data);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+img,
+canvas,
+.sprite {
+  image-rendering: pixelated;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0 0 calc(var(--px) * 4);
+}
+h1 {
+  font-size: 20px;
+  color: var(--accent);
+}
+h2 {
+  font-size: 13px;
+}
+h3 {
+  font-size: 11px;
+}

@@ -1,0 +1,138 @@
+/*
+ * Borde pixel art: sombras duras desplazadas un "píxel" (--px) en cada lado.
+ * Las esquinas quedan recortadas, como en un sprite.
+ */
+.frame {
+  --frame: var(--c-ink);
+  margin: var(--px);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--frame),
+    0 var(--px) 0 0 var(--frame),
+    calc(var(--px) * -1) 0 0 0 var(--frame),
+    var(--px) 0 0 0 var(--frame);
+}
+
+.panel {
+  composes: frame;
+  background: var(--surface);
+  padding: calc(var(--px) * 5);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--c-mist),
+    0 var(--px) 0 0 var(--c-mist),
+    calc(var(--px) * -1) 0 0 0 var(--c-mist),
+    var(--px) 0 0 0 var(--c-mist),
+    inset 0 calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.25);
+}
+
+.panelTitle {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--accent);
+  margin: 0 0 calc(var(--px) * 4);
+}
+
+.button {
+  composes: frame;
+  --btn: var(--primary);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--c-paper);
+  background: var(--btn);
+  border: none;
+  padding: calc(var(--px) * 3) calc(var(--px) * 4);
+  cursor: pointer;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--c-ink),
+    0 var(--px) 0 0 var(--c-ink),
+    calc(var(--px) * -1) 0 0 0 var(--c-ink),
+    var(--px) 0 0 0 var(--c-ink),
+    inset 0 calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.35),
+    inset 0 var(--px) 0 0 rgb(255 255 255 / 0.25);
+}
+.button:hover {
+  filter: brightness(1.12);
+}
+.button:active {
+  transform: translateY(var(--px));
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--c-ink),
+    0 var(--px) 0 0 var(--c-ink),
+    calc(var(--px) * -1) 0 0 0 var(--c-ink),
+    var(--px) 0 0 0 var(--c-ink),
+    inset 0 var(--px) 0 0 rgb(0 0 0 / 0.35);
+}
+.button:focus-visible {
+  outline: var(--px) solid var(--c-gold);
+  outline-offset: calc(var(--px) * 2);
+}
+.button:disabled {
+  --btn: var(--c-slate);
+  color: var(--c-mist);
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+.secondary {
+  --btn: var(--c-slate);
+}
+.danger {
+  --btn: var(--danger);
+}
+.success {
+  --btn: var(--c-teal);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 2);
+}
+.label {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+.input {
+  composes: frame;
+  font-family: var(--font-data);
+  font-size: 15px;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  border: none;
+  padding: calc(var(--px) * 2) calc(var(--px) * 3);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--c-ink),
+    0 var(--px) 0 0 var(--c-ink),
+    calc(var(--px) * -1) 0 0 0 var(--c-ink),
+    var(--px) 0 0 0 var(--c-ink),
+    inset 0 var(--px) 0 0 var(--c-mist);
+}
+.input:focus {
+  outline: var(--px) solid var(--c-gold);
+  outline-offset: calc(var(--px) * 2);
+}
+
+.bar {
+  composes: frame;
+  position: relative;
+  height: calc(var(--px) * 5);
+  background: var(--c-ink);
+}
+.barFill {
+  height: 100%;
+  background: var(--fill);
+  box-shadow: inset 0 calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.3);
+}
+.barRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: calc(var(--px) * 3);
+}
+.barValue {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--text-muted);
+  min-width: 4ch;
+  text-align: right;
+}
