@@ -23,7 +23,8 @@ El usuario **sabe programar pero solo quiere dirigir**. Por tanto:
 - **Al empezar una funcionalidad**: presenta un plan breve (qué vas a hacer, archivos afectados, cómo se probará) y espera el OK.
 - **Al terminar una funcionalidad**: explica en pocas líneas qué ha cambiado y da un **checklist de qué probar en el navegador**. Haz un commit por paso que funcione (mensajes en español, formato `tipo: descripción`).
 - Los tests deben pasar antes de cada commit.
-- El usuario trabaja en **Windows**: los scripts deben ir en `package.json` (npm) y funcionar en PowerShell. Nada de scripts que solo funcionen en bash.
+- El usuario trabaja en **Linux (Ubuntu)** con Node 22 vía nvm. Los scripts deben ir en `package.json` (npm) y ser multiplataforma: nada de scripts que solo funcionen en bash.
+- **Trabajo en ramas**: cada bloque de trabajo va en una rama `feat/...` que el usuario revisa y junta con `main`.
 - Código, nombres de variables y comentarios en **inglés**; textos de la interfaz, documentación y commits en **español**.
 
 ## Stack
@@ -85,21 +86,24 @@ Avisos que debe generar:
 
 ## Fases
 
-0. **Arranque**: monorepo, workspaces, lint/format, Vitest, scripts de desarrollo (`npm run dev` levanta web y api), `docs/DECISIONS.md`, componentes base pixel art (botón, panel, input) y tokens de color.
-1. **Trabajadores**: CRUD de skills, trabajadores, ausencias y festivos.
-2. **Proyectos**: CRUD de proyectos, tareas (con dependencias) e hitos.
-3. **Motor de planificación** con todos sus tests.
-4. **Gantt**: primero de solo lectura; después editable (arrastrar, fijar/`locked`, recalcular).
-5. **Vista de carga** (mapa de calor por persona y semana) y **panel de avisos**.
-6. **Pulido pixel art**: sprites, metáfora RPG completa y animaciones ligeras.
+Se ha cambiado el orden original por capas: primero una **versión mínima de principio a fin** y luego se enriquece cada parte.
+
+1. ✅ **Versión mínima completa**: personajes con habilidades, misiones con tareas, dependencias e hitos, motor de planificación básico, Gantt de solo lectura (por misión y por personaje) y avisos.
+2. **Calendario**: ausencias por personaje y festivos (nacionales, autonómicos y locales) en el motor y en la interfaz.
+3. **Gantt editable**: arrastrar tareas, fijar (`locked`) y asignado forzado, y recalcular el resto.
+4. **Vista de carga** (mapa de calor por persona y semana) y más avisos (sobrecarga).
+5. **Pulido pixel art**: sprites, metáfora RPG completa y animaciones ligeras.
 
 Fases futuras (fuera del MVP): escenarios "¿y si…?", costes y presupuesto, seguimiento real frente a lo planificado, plantillas de proyecto, estimaciones con rango, roles y permisos.
 
 ## Estado actual
 
-- Fase: **0 — terminada** (pendiente de revisión del usuario). Siguiente: **fase 1 — Trabajadores**.
-- Última sesión: 2026-12-09 — monorepo, configuración, API con `/api/health` + SQLite, motor con contrato y calendario laboral (`workingDays`), componentes base pixel art y sala de pruebas visual.
-- Pendiente / notas: el esquema de Drizzle está vacío; las tablas se crean en las fases 1 y 2.
+- Fase: **1 — versión mínima completa terminada** (rama `feat/version-minima`, pendiente de revisión). Siguiente: lo que pida el usuario tras probarla; por defecto, **fase 2 — Calendario**.
+- Última sesión: 2026-12-09 — modelo de datos y API REST, motor (`plan()`) con 14 tests, pantallas Planificación / Misiones / Personajes, Gantt SVG a medida y datos de ejemplo.
+- Notas:
+  - Al arrancar con la BD vacía se cargan datos de ejemplo con fechas relativas a hoy. `npm run db:seed -w @pixelops/api` los vuelve a cargar (borra todo).
+  - El plan no se guarda: se calcula al vuelo en `GET /api/plan` desde hoy.
+  - Aún no existen en el modelo: ausencias, festivos, `locked`, asignado fijo, coste/hora.
 
 ## Comandos
 
@@ -108,3 +112,5 @@ Fases futuras (fuera del MVP): escenarios "¿y si…?", costes y presupuesto, se
 - `npm run check` — typecheck + lint + tests. Debe pasar antes de cada commit.
 - `npm test` / `npm run test:watch` — tests (Vitest).
 - `npm run format` — Prettier.
+- `npm run db:seed -w @pixelops/api` — borra la BD y carga los datos de ejemplo.
+- `npm run db:generate -w @pixelops/api` — genera una migración tras cambiar `apps/api/src/db/schema.ts` (se aplican solas al arrancar).

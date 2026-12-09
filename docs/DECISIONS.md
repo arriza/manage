@@ -11,3 +11,9 @@ Una entrada por decisión relevante: fecha, decisión y motivo.
 - **2026-12-09** — Sin `text-transform: uppercase` con _Press Start 2P_: la fuente no tiene mayúsculas acentuadas.
 - **2026-12-09** — `.npmrc` con `engine-strict=true`: con una versión de Node antigua, `npm install` falla al principio con un mensaje claro en vez de romper después. Node mínimo: 22.12.
 - **2026-12-09** — Avisos de `npm audit` (esbuild antiguo dentro de drizzle-kit): solo afectan a herramientas de desarrollo, no a la app. No usar `npm audit fix --force`.
+- **2026-12-09** — Cambio de orden de fases: primero una versión mínima completa (personajes → misiones → Gantt) en lugar de construir por capas, para que el usuario vea y valide el flujo cuanto antes.
+- **2026-12-09** — Habilidades del personaje, dependencias de tareas y tareas de un hito se guardan como columnas JSON en SQLite. Menos tablas y código; la integridad (p. ej. borrar una tarea la quita de dependencias e hitos) se mantiene en la API.
+- **2026-12-09** — El plan no se persiste: se recalcula en cada `GET /api/plan` (desde hoy, hora de Madrid). Es instantáneo con este volumen y evita planes desactualizados. Se persistirá cuando haya tareas fijadas.
+- **2026-12-09** — Datos de ejemplo automáticos si la BD está vacía, con fechas relativas a hoy, para que la demo siempre tenga sentido.
+- **2026-12-09** — Gantt a medida: columna de nombres en HTML fija y línea de tiempo SVG con scroll horizontal. Las barras que se solapan en la vista por personaje se apilan en carriles.
+- **2026-12-09** — React Router 8 para la navegación (Planificación, Misiones, Personajes).

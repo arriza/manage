@@ -1,0 +1,108 @@
+.gantt {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  background: var(--c-ink);
+  box-shadow: inset 0 0 0 2px var(--c-slate);
+}
+.labels {
+  border-right: 2px solid var(--c-slate);
+}
+.labelHeader {
+  border-bottom: 2px solid var(--c-slate);
+}
+.groupLabel,
+.itemLabel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 calc(var(--px) * 3);
+  border-bottom: 1px solid var(--c-stone);
+  overflow: hidden;
+}
+.groupLabel {
+  background: var(--c-stone);
+}
+.groupLabel .labelMain {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--accent);
+}
+.itemLabel .labelMain {
+  font-size: 13px;
+}
+.labelMain,
+.labelSub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.labelSub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.scroll {
+  overflow-x: auto;
+}
+.svg {
+  display: block;
+  font-family: var(--font-data);
+}
+.month {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  fill: var(--c-mist);
+  text-transform: none;
+}
+.day {
+  font-size: 11px;
+  fill: var(--c-paper);
+}
+.dayWeekend {
+  font-size: 11px;
+  fill: var(--c-slate);
+}
+.weekend {
+  fill: rgb(255 255 255 / 0.04);
+}
+.groupBg {
+  fill: var(--c-stone);
+}
+.rowLine {
+  stroke: var(--c-stone);
+  stroke-width: 1;
+}
+.weekLine {
+  stroke: var(--c-stone);
+  stroke-width: 2;
+}
+.today {
+  stroke: var(--c-gold);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.barShade {
+  fill: rgb(0 0 0 / 0.3);
+}
+.barLight {
+  fill: rgb(255 255 255 / 0.3);
+}
+.barText {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--c-ink);
+  pointer-events: none;
+}
+.markerText {
+  font-size: 12px;
+  font-weight: 600;
+}
+.lateLine {
+  stroke: var(--c-red);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.missing {
+  font-size: 12px;
+  fill: var(--c-orange);
+  font-style: italic;
+}

@@ -289,7 +289,7 @@ export function plan(input: PlanInput): PlanResult {
         milestoneId: m.id,
         message: `«${m.name}» (${projectById.get(m.projectId)!.name}) llega ${lateDays} ${
           lateDays === 1 ? 'día laborable' : 'días laborables'
-        } tarde: previsto el ${expected}, límite el ${m.dueDate}.`,
+        } tarde: previsto el ${esDate(expected!)}, límite el ${esDate(m.dueDate)}.`,
       });
     }
   }
@@ -337,5 +337,8 @@ function isBetter(
   if (Math.abs(a.load - b.load) > EPS) return a.load < b.load; // less loaded
   return a.w.id < b.w.id;
 }
+
+/** YYYY-MM-DD → DD/MM/YYYY for user-facing messages. */
+const esDate = (d: IsoDate) => d.split('-').reverse().join('/');
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
