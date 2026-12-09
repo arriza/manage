@@ -9,10 +9,12 @@
     "typecheck": "tsc -p tsconfig.json",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx src/seed-cli.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@pixelops/scheduler": "*",
     "@pixelops/shared": "*",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",

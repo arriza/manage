@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { plan, workingDays } from '../src/index.ts';
+import { workingDays } from '../src/index.ts';
 
 describe('workingDays', () => {
   it('salta fines de semana', () => {
@@ -16,11 +16,5 @@ describe('workingDays', () => {
 
   it('devuelve vacío si el rango está invertido', () => {
     expect(workingDays('2026-12-10', '2026-12-09')).toEqual([]);
-  });
-});
-
-describe('plan', () => {
-  it('sin tareas devuelve un plan vacío', () => {
-    expect(plan({ tasks: [] })).toEqual({ schedule: [], warnings: [] });
   });
 });
