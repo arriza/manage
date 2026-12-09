@@ -8,8 +8,8 @@ import s from './ui/layout.module.css';
 
 const NAV = [
   { to: '/planificacion', label: 'Planificación' },
-  { to: '/misiones', label: 'Misiones' },
-  { to: '/personajes', label: 'Personajes' },
+  { to: '/proyectos', label: 'Proyectos' },
+  { to: '/equipo', label: 'Equipo' },
 ];
 
 export function App() {
@@ -33,9 +33,9 @@ export function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/planificacion" replace />} />
           <Route path="/planificacion" element={<PlanPage />} />
-          <Route path="/misiones" element={<ProjectsPage />} />
-          <Route path="/misiones/:id" element={<ProjectDetailPage />} />
-          <Route path="/personajes" element={<WorkersPage />} />
+          <Route path="/proyectos" element={<ProjectsPage />} />
+          <Route path="/proyectos/:id" element={<ProjectDetailPage />} />
+          <Route path="/equipo" element={<WorkersPage />} />
           <Route path="*" element={<Navigate to="/planificacion" replace />} />
         </Routes>
       </main>

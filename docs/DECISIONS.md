@@ -17,3 +17,6 @@ Una entrada por decisión relevante: fecha, decisión y motivo.
 - **2026-12-09** — Datos de ejemplo automáticos si la BD está vacía, con fechas relativas a hoy, para que la demo siempre tenga sentido.
 - **2026-12-09** — Gantt a medida: columna de nombres en HTML fija y línea de tiempo SVG con scroll horizontal. Las barras que se solapan en la vista por personaje se apilan en carriles.
 - **2026-12-09** — React Router 8 para la navegación (Planificación, Misiones, Personajes).
+- **2026-12-09** — Terminología de empresa en toda la interfaz (Proyectos, Equipo, Tareas, Hitos) a petición del usuario: el pixel art es solo estética. Rutas `/proyectos` y `/equipo`.
+- **2026-12-09** — Avatares pixel art generados por capas (base + pelo + accesorio sobre una rejilla 16×16) con contorno automático, en SVG con `crispEdges`. Sin imágenes ni dependencias; se guardan como JSON `{ skin, hair, hairColor, accessory }` en `workers.avatar`.
+- **2026-12-09** — Tonos de piel y dos colores de pelo fuera de la paleta de 16: la paleta no tiene tonos de piel realistas. Se limitan al avatar.

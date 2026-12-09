@@ -1,4 +1,11 @@
-import type { Milestone, Project, Skill, Task, Worker } from '@pixelops/shared';
+import {
+  DEFAULT_AVATAR,
+  type Milestone,
+  type Project,
+  type Skill,
+  type Task,
+  type Worker,
+} from '@pixelops/shared';
 import type { PlanInput } from '../../src/index.ts';
 
 /** 2027-01-04 is a Monday. */
@@ -21,6 +28,7 @@ export function worker(
     id,
     name,
     color: 'sky',
+    avatar: DEFAULT_AVATAR,
     weeklyHours: 40,
     focus: 1,
     skills: Object.entries(sk).map(([skillId, level]) => ({ skillId: Number(skillId), level })),

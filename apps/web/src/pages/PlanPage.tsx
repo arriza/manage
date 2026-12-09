@@ -4,6 +4,7 @@ import type { PlanResult, ProjectDetail, Worker } from '@pixelops/shared';
 import { useAllProjectDetails, usePlan, useWorkers } from '../api.ts';
 import { Gantt, type GanttRow } from '../ui/Gantt.tsx';
 import { Button, Notice, Panel } from '../ui/Pixel.tsx';
+import { PixelAvatar } from '../ui/PixelAvatar.tsx';
 import l from '../ui/layout.module.css';
 
 type View = 'project' | 'worker';
@@ -41,7 +42,7 @@ export function PlanPage() {
             aria-pressed={view === 'project'}
             onClick={() => setView('project')}
           >
-            Por misión
+            Por proyecto
           </Button>
           <Button
             size="small"
@@ -49,7 +50,7 @@ export function PlanPage() {
             aria-pressed={view === 'worker'}
             onClick={() => setView('worker')}
           >
-            Por personaje
+            Por persona
           </Button>
           <Button variant="success" onClick={() => plan.refetch()} disabled={plan.isFetching}>
             {plan.isFetching ? 'Planificando…' : '▶ Planificar'}
@@ -64,7 +65,7 @@ export function PlanPage() {
 
       {empty && (
         <Notice severity="info">
-          No hay tareas que planificar. Crea una <Link to="/misiones">misión</Link> con tareas y
+          No hay tareas que planificar. Crea un <Link to="/proyectos">proyecto</Link> con tareas y
           vuelve aquí.
         </Notice>
       )}
@@ -77,7 +78,7 @@ export function PlanPage() {
             <p className={l.muted} style={{ marginTop: 12 }}>
               {view === 'project'
                 ? 'Cada barra es una tarea, del color de la persona asignada. ◆ = hito (oro: a tiempo, rojo: tarde).'
-                : 'Cada fila es una persona; las barras son sus tareas, del color de su misión.'}{' '}
+                : 'Cada fila es una persona; las barras son sus tareas, del color de su proyecto.'}{' '}
               Pasa el ratón por encima para ver detalles.
             </p>
           </Panel>
@@ -180,6 +181,9 @@ function rowsByProject(plan: PlanResult, projects: ProjectDetail[], workers: Wor
         key: `t${t.id}`,
         label: t.name,
         sub: w ? `${w.name} · ${t.effortHours} h` : `${t.effortHours} h`,
+        icon: w ? (
+          <PixelAvatar avatar={w.avatar} color={w.color} size={26} title={w.name} />
+        ) : undefined,
         bars:
           st && w
             ? [
@@ -212,7 +216,10 @@ function rowsByWorker(plan: PlanResult, projects: ProjectDetail[], workers: Work
       kind: 'item' as const,
       key: `w${w.id}`,
       label: w.name,
-      sub: mine.length ? `${mine.length} tareas · ${Math.round(hours)} h` : 'Sin tareas',
+      icon: <PixelAvatar avatar={w.avatar} color={w.color} size={30} />,
+      sub: mine.length
+        ? `${mine.length} ${mine.length === 1 ? 'tarea' : 'tareas'} · ${Math.round(hours)} h`
+        : 'Sin tareas',
       bars: mine.map((s) => {
         const t = task.get(s.taskId)!;
         const p = project.get(s.projectId)!;

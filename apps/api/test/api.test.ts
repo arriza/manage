@@ -18,13 +18,14 @@ const call = async (method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, payl
 };
 
 describe('API', () => {
-  it('crea habilidades, personajes, proyecto, tareas e hito y planifica', async () => {
+  it('crea habilidades, trabajadores, proyecto, tareas e hito y planifica', async () => {
     const be = (await call('POST', '/api/skills', { name: 'Backend' })).body;
     expect((await call('POST', '/api/skills', { name: 'backend' })).status).toBe(409);
 
     const w = await call('POST', '/api/workers', {
       name: 'Ana',
       color: 'sky',
+      avatar: { skin: 0, hair: 'short', hairColor: 0, accessory: 'none' },
       weeklyHours: 40,
       focus: 1,
       skills: [{ skillId: be.id, level: 3 }],
@@ -86,6 +87,7 @@ describe('API', () => {
     await call('POST', '/api/workers', {
       name: 'Ana',
       color: 'sky',
+      avatar: { skin: 0, hair: 'short', hairColor: 0, accessory: 'none' },
       weeklyHours: 40,
       focus: 1,
       skills: [{ skillId: be.id, level: 3 }],
@@ -141,5 +143,30 @@ describe('API', () => {
     expect(kinds).toContain('no_candidate'); // nadie sabe Seguridad
     expect(kinds).toContain('bottleneck'); // solo Marta cubre Diseño UI nivel 3+
     await demo.close();
+  });
+});
+
+describe('migración del avatar', () => {
+  it('los trabajadores nuevos guardan su avatar', async () => {
+    const db = createDb(':memory:');
+    const app = await buildApp(db);
+    const be = (
+      await app.inject({ method: 'POST', url: '/api/skills', payload: { name: 'X' } })
+    ).json();
+    const avatar = { skin: 3, hair: 'bun', hairColor: 2, accessory: 'cap' };
+    const w = await app.inject({
+      method: 'POST',
+      url: '/api/workers',
+      payload: {
+        name: 'Eva',
+        color: 'red',
+        avatar,
+        weeklyHours: 40,
+        focus: 0.8,
+        skills: [{ skillId: be.id, level: 2 }],
+      },
+    });
+    expect(w.json().avatar).toEqual(avatar);
+    await app.close();
   });
 });

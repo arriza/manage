@@ -59,7 +59,7 @@ export function registerRoutes(app: FastifyInstance, db: Db) {
     if (usedByWorker || usedByTask) {
       throw new HttpError(
         409,
-        'No se puede borrar: hay personajes o tareas que usan esta habilidad',
+        'No se puede borrar: hay trabajadores o tareas que usan esta habilidad',
       );
     }
     db.delete(skills).where(eq(skills.id, id)).run();
@@ -87,7 +87,7 @@ export function registerRoutes(app: FastifyInstance, db: Db) {
       body.skills.map((s) => s.skillId),
     );
     const row = db.update(workers).set(body).where(eq(workers.id, id)).returning().get();
-    if (!row) throw notFound('Personaje');
+    if (!row) throw notFound('Trabajador');
     return row;
   });
 

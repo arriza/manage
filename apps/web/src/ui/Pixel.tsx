@@ -119,29 +119,6 @@ export function LevelPicker({
   );
 }
 
-export function Avatar({ name, color, size = 40 }: { name: string; color: string; size?: number }) {
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join('');
-  return (
-    <span
-      className={s.avatar}
-      aria-hidden="true"
-      style={{
-        width: size,
-        height: size,
-        background: `var(--c-${color})`,
-        fontSize: Math.round(size / 3.4),
-      }}
-    >
-      {initials}
-    </span>
-  );
-}
-
 /** Multi-select as toggle chips. */
 export function ChipSelect<T extends number>({
   label,

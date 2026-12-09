@@ -40,7 +40,7 @@ El usuario **sabe programar pero solo quiere dirigir**. Por tanto:
 ## Modelo de dominio (MVP)
 
 - **Skill**: id, nombre (p. ej. "Backend", "Diseño UI").
-- **Worker**: id, nombre, sprite/avatar, horas semanales, factor de foco (0–1, fracción de horas realmente productivas, por defecto 0.8), coste/hora (opcional), lista de `{ skillId, level 1–5 }`.
+- **Worker**: id, nombre, color, avatar `{ skin, hair, hairColor, accessory }`, horas semanales, factor de foco (0–1, fracción de horas realmente productivas, por defecto 0.8), coste/hora (opcional), lista de `{ skillId, level 1–5 }`.
 - **Absence**: workerId, desde, hasta, tipo (vacaciones, baja, otro).
 - **Holiday**: fecha, nombre, ámbito (nacional / autonómico / local). Festivos que afectan a todos.
 - **Project**: id, nombre, cliente, prioridad (1–5), fecha de inicio más temprana, estado.
@@ -75,14 +75,15 @@ Avisos que debe generar:
 
 ## Guía visual pixel art
 
-- **Metáfora**: trabajadores = personajes (sprite + "stats" = habilidades); proyectos = misiones; tareas = quests; hitos = jefes; equipo asignado = party; carga = barra de energía.
-- Las "stats" representan **habilidades, nunca rendimiento**. Nada de rankings de personas.
+- **Terminología de empresa, no de juego**: en la interfaz se habla de **Proyectos**, **Tareas**, **Hitos**, **Equipo / Trabajadores** y **Habilidades**. El pixel art es solo estética: nada de "misiones", "personajes", "quests" ni similares en textos, rutas o mensajes.
+- Cada trabajador tiene un **miniavatar pixel art** (16×16, `apps/web/src/ui/PixelAvatar.tsx`) configurable: tono de piel, pelo, color de pelo y accesorio; la ropa usa el color del trabajador. Se muestra en las fichas del equipo y en el Gantt.
+- Los niveles de habilidad representan **habilidades, nunca rendimiento**. Nada de rankings de personas.
 - Paleta limitada (unos 16 colores) definida en variables CSS. Sin degradados, sin `border-radius`, sin sombras difuminadas: bordes y sombras "escalonados" de `--px` (4 px).
 - `image-rendering: pixelated` y escalado en múltiplos enteros (2×, 3×, 4×) para sprites.
 - Tipografía: _Press Start 2P_ **solo** en títulos, botones y etiquetas cortas; datos, fechas y tablas en _Inter_. La fuente pixel **no tiene mayúsculas acentuadas**: nunca uses `text-transform: uppercase` con ella; escribe los textos tal cual.
-- Componentes base en `apps/web/src/ui/Pixel.tsx` (Panel, Button, TextField, EnergyBar) y tokens en `apps/web/src/ui/tokens.css`. Reutilízalos antes de crear otros nuevos.
+- Componentes base en `apps/web/src/ui/Pixel.tsx` (Panel, Button, TextField, SelectField, LevelPips/LevelPicker, ChipSelect, Card, Notice, EnergyBar) y tokens en `apps/web/src/ui/tokens.css`. Reutilízalos antes de crear otros nuevos.
 - El Gantt: marcos y elementos decorativos pixel art, pero barras, rejilla y fechas limpias y de alto contraste.
-- Hasta la fase 6, estética **sencilla pero coherente**: usa los tokens y componentes base, sin pulir de más.
+- Hasta la fase de pulido, estética **sencilla pero coherente**: usa los tokens y componentes base, sin pulir de más.
 
 ## Fases
 
@@ -92,14 +93,14 @@ Se ha cambiado el orden original por capas: primero una **versión mínima de pr
 2. **Calendario**: ausencias por personaje y festivos (nacionales, autonómicos y locales) en el motor y en la interfaz.
 3. **Gantt editable**: arrastrar tareas, fijar (`locked`) y asignado forzado, y recalcular el resto.
 4. **Vista de carga** (mapa de calor por persona y semana) y más avisos (sobrecarga).
-5. **Pulido pixel art**: sprites, metáfora RPG completa y animaciones ligeras.
+5. **Pulido pixel art**: más variedad de avatares, iconos y animaciones ligeras (sin cambiar la terminología de empresa).
 
 Fases futuras (fuera del MVP): escenarios "¿y si…?", costes y presupuesto, seguimiento real frente a lo planificado, plantillas de proyecto, estimaciones con rango, roles y permisos.
 
 ## Estado actual
 
-- Fase: **1 — versión mínima completa terminada** (rama `feat/version-minima`, pendiente de revisión). Siguiente: lo que pida el usuario tras probarla; por defecto, **fase 2 — Calendario**.
-- Última sesión: 2026-12-09 — modelo de datos y API REST, motor (`plan()`) con 14 tests, pantallas Planificación / Misiones / Personajes, Gantt SVG a medida y datos de ejemplo.
+- Fase: **1 — versión mínima completa** + terminología de empresa y miniavatares (rama `feat/terminologia-avatares`, pendiente de revisión). Siguiente: lo que pida el usuario; por defecto, **fase 2 — Calendario**.
+- Última sesión: 2026-12-09 — textos y rutas renombrados (`/proyectos`, `/equipo`), avatar pixel art configurable con migración `0001_avatar` (asigna avatares variados a los trabajadores existentes).
 - Notas:
   - Al arrancar con la BD vacía se cargan datos de ejemplo con fechas relativas a hoy. `npm run db:seed -w @pixelops/api` los vuelve a cargar (borra todo).
   - El plan no se guarda: se calcula al vuelo en `GET /api/plan` desde hoy.

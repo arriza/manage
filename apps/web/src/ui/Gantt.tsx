@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { addDays, differenceInCalendarDays, format, isWeekend, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
 import s from './gantt.module.css';
@@ -22,7 +23,15 @@ export interface GanttMarker {
 
 export type GanttRow =
   | { kind: 'group'; key: string; label: string; sub?: string; markers: GanttMarker[] }
-  | { kind: 'item'; key: string; label: string; sub?: string; bars: GanttBar[]; missing?: string };
+  | {
+      kind: 'item';
+      key: string;
+      label: string;
+      sub?: string;
+      icon?: ReactNode;
+      bars: GanttBar[];
+      missing?: string;
+    };
 
 const DAY_W = 28;
 const ROW_H = 34;
@@ -86,8 +95,11 @@ export function Gantt({
             style={{ height }}
             title={row.label}
           >
-            <span className={s.labelMain}>{row.label}</span>
-            {row.sub && <span className={s.labelSub}>{row.sub}</span>}
+            {row.kind === 'item' && row.icon}
+            <span className={s.labelText}>
+              <span className={s.labelMain}>{row.label}</span>
+              {row.sub && <span className={s.labelSub}>{row.sub}</span>}
+            </span>
           </div>
         ))}
       </div>

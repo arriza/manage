@@ -1,5 +1,5 @@
 import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { WorkerColor, WorkerSkill } from '@pixelops/shared';
+import { DEFAULT_AVATAR, type Avatar, type WorkerColor, type WorkerSkill } from '@pixelops/shared';
 
 export const skills = sqliteTable('skills', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -10,6 +10,7 @@ export const workers = sqliteTable('workers', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
   color: text('color').$type<WorkerColor>().notNull(),
+  avatar: text('avatar', { mode: 'json' }).$type<Avatar>().notNull().default(DEFAULT_AVATAR),
   weeklyHours: real('weekly_hours').notNull(),
   focus: real('focus').notNull(),
   skills: text('skills', { mode: 'json' }).$type<WorkerSkill[]>().notNull(),

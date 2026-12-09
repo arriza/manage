@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import { WORKER_COLORS, type Skill, type Worker, type WorkerInput } from '@pixelops/shared';
+import {
+  WORKER_COLORS,
+  avatarFromSeed,
+  type Skill,
+  type Worker,
+  type WorkerInput,
+} from '@pixelops/shared';
 import { api, useAction, useSkills, useWorkers } from '../api.ts';
 import {
-  Avatar,
   Button,
   Card,
   LevelPicker,
@@ -11,6 +16,8 @@ import {
   SelectField,
   TextField,
 } from '../ui/Pixel.tsx';
+import { AvatarEditor } from '../ui/AvatarEditor.tsx';
+import { PixelAvatar } from '../ui/PixelAvatar.tsx';
 import l from '../ui/layout.module.css';
 
 const COLOR_NAMES: Record<string, string> = {
@@ -26,7 +33,14 @@ const COLOR_NAMES: Record<string, string> = {
   teal: 'Turquesa',
 };
 
-const EMPTY: WorkerInput = { name: '', color: 'sky', weeklyHours: 40, focus: 0.8, skills: [] };
+const emptyWorker = (): WorkerInput => ({
+  name: '',
+  color: 'sky',
+  avatar: avatarFromSeed(String(Date.now())),
+  weeklyHours: 40,
+  focus: 0.8,
+  skills: [],
+});
 
 export function WorkersPage() {
   const workers = useWorkers();
@@ -40,8 +54,8 @@ export function WorkersPage() {
   return (
     <>
       <div className={l.pageHeader}>
-        <h1>Personajes</h1>
-        <Button onClick={() => setSelected('new')}>+ Nuevo personaje</Button>
+        <h1>Equipo</h1>
+        <Button onClick={() => setSelected('new')}>+ Nuevo trabajador</Button>
       </div>
 
       <div className={l.split}>
@@ -49,7 +63,7 @@ export function WorkersPage() {
           {workers.data?.map((w) => (
             <Card key={w.id} selected={w.id === selected} onClick={() => setSelected(w.id)}>
               <div className={l.row}>
-                <Avatar name={w.name} color={w.color} />
+                <PixelAvatar avatar={w.avatar} color={w.color} size={56} />
                 <div>
                   <strong>{w.name}</strong>
                   <p className={l.muted}>
@@ -68,7 +82,7 @@ export function WorkersPage() {
               </ul>
             </Card>
           ))}
-          {workers.data?.length === 0 && <p className={l.muted}>Aún no hay personajes.</p>}
+          {workers.data?.length === 0 && <p className={l.muted}>Aún no hay trabajadores.</p>}
         </div>
 
         <div className={l.stack}>
@@ -96,7 +110,7 @@ function WorkerForm({
   skills: Skill[];
   onDone: (id: number | null) => void;
 }) {
-  const [form, setForm] = useState<WorkerInput>(worker ?? EMPTY);
+  const [form, setForm] = useState<WorkerInput>(worker ?? emptyWorker);
   const [error, setError] = useState<string | null>(null);
   const save = useAction((b: WorkerInput) =>
     worker ? api.updateWorker(worker.id, b) : api.createWorker(b),
@@ -116,19 +130,19 @@ function WorkerForm({
   };
 
   return (
-    <Panel title={worker ? `Editar a ${worker.name}` : 'Nuevo personaje'}>
+    <Panel title={worker ? `Editar a ${worker.name}` : 'Nuevo trabajador'}>
       <div className={l.stack}>
-        <div className={l.row}>
-          <Avatar name={form.name || '?'} color={form.color} size={56} />
-          <div style={{ flex: 1 }}>
-            <TextField
-              label="Nombre"
-              value={form.name}
-              onChange={(e) => set('name', e.target.value)}
-              autoFocus={!worker}
-            />
-          </div>
-        </div>
+        <TextField
+          label="Nombre"
+          value={form.name}
+          onChange={(e) => set('name', e.target.value)}
+          autoFocus={!worker}
+        />
+        <AvatarEditor
+          avatar={form.avatar}
+          color={form.color}
+          onChange={(avatar) => set('avatar', avatar)}
+        />
         <div className={l.formGrid}>
           <SelectField
             label="Color"

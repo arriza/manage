@@ -25,6 +25,48 @@ export const SkillSchema = SkillInputSchema.extend({ id: Id });
 export type SkillInput = z.infer<typeof SkillInputSchema>;
 export type Skill = z.infer<typeof SkillSchema>;
 
+// ---------- Avatars ----------
+export const HAIR_STYLES = ['short', 'long', 'curly', 'bun', 'buzz', 'fringe', 'bald'] as const;
+export const ACCESSORIES = ['none', 'glasses', 'beard', 'headphones', 'cap'] as const;
+export const SKIN_TONE_COUNT = 5;
+export const HAIR_COLOR_COUNT = 6;
+
+export const AvatarSchema = z.object({
+  skin: z
+    .number()
+    .int()
+    .min(0)
+    .max(SKIN_TONE_COUNT - 1),
+  hair: z.enum(HAIR_STYLES),
+  hairColor: z
+    .number()
+    .int()
+    .min(0)
+    .max(HAIR_COLOR_COUNT - 1),
+  accessory: z.enum(ACCESSORIES),
+});
+export type Avatar = z.infer<typeof AvatarSchema>;
+
+export const DEFAULT_AVATAR: Avatar = { skin: 1, hair: 'short', hairColor: 1, accessory: 'none' };
+
+/** Deterministic avatar from any text (e.g. a name), for defaults and "random" buttons. */
+export function avatarFromSeed(seed: string): Avatar {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const pick = (n: number) => {
+    const v = h % n;
+    h = Math.floor(h / n) ^ Math.imul(h, 2654435761);
+    h >>>= 0;
+    return v;
+  };
+  return {
+    skin: pick(SKIN_TONE_COUNT),
+    hair: HAIR_STYLES[pick(HAIR_STYLES.length)]!,
+    hairColor: pick(HAIR_COLOR_COUNT),
+    accessory: pick(3) === 0 ? ACCESSORIES[1 + pick(ACCESSORIES.length - 1)]! : 'none',
+  };
+}
+
 // ---------- Workers ----------
 export const LevelSchema = z.number().int().min(1).max(5);
 export const WorkerSkillSchema = z.object({ skillId: Id, level: LevelSchema });
@@ -49,13 +91,14 @@ export type WorkerColor = z.infer<typeof WorkerColorSchema>;
 export const WorkerInputSchema = z.object({
   name: Name,
   color: WorkerColorSchema,
+  avatar: AvatarSchema,
   weeklyHours: z.number().min(1).max(60),
   focus: z.number().min(0.1).max(1),
   skills: z
     .array(WorkerSkillSchema)
     .refine(
       (s) => new Set(s.map((x) => x.skillId)).size === s.length,
-      'Habilidad repetida en el mismo personaje',
+      'Habilidad repetida en el mismo trabajador',
     ),
 });
 export const WorkerSchema = WorkerInputSchema.extend({ id: Id });

@@ -48,6 +48,7 @@ export function seedDemo(db: Db, today: string) {
       {
         name: 'Ana',
         color: 'sky',
+        avatar: { skin: 1, hair: 'long', hairColor: 0, accessory: 'glasses' },
         weeklyHours: 40,
         focus: 0.8,
         skills: [
@@ -58,6 +59,7 @@ export function seedDemo(db: Db, today: string) {
       {
         name: 'Luis',
         color: 'lime',
+        avatar: { skin: 2, hair: 'short', hairColor: 1, accessory: 'beard' },
         weeklyHours: 40,
         focus: 0.8,
         skills: [
@@ -68,6 +70,7 @@ export function seedDemo(db: Db, today: string) {
       {
         name: 'Marta',
         color: 'gold',
+        avatar: { skin: 0, hair: 'bun', hairColor: 3, accessory: 'none' },
         weeklyHours: 40,
         focus: 0.8,
         skills: [
@@ -78,6 +81,7 @@ export function seedDemo(db: Db, today: string) {
       {
         name: 'Javi',
         color: 'orange',
+        avatar: { skin: 3, hair: 'buzz', hairColor: 0, accessory: 'headphones' },
         weeklyHours: 40,
         focus: 0.8,
         skills: [
@@ -88,6 +92,7 @@ export function seedDemo(db: Db, today: string) {
       {
         name: 'Sara',
         color: 'ice',
+        avatar: { skin: 4, hair: 'curly', hairColor: 4, accessory: 'none' },
         weeklyHours: 30,
         focus: 0.8,
         skills: [

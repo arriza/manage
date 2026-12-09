@@ -22,13 +22,13 @@ export function ProjectsPage() {
   return (
     <>
       <div className={l.pageHeader}>
-        <h1>Misiones</h1>
-        <Button onClick={() => setCreating(true)}>+ Nueva misión</Button>
+        <h1>Proyectos</h1>
+        <Button onClick={() => setCreating(true)}>+ Nuevo proyecto</Button>
       </div>
       <div className={l.split}>
         <div className={l.cards}>
           {projects.data?.map((p) => (
-            <Card key={p.id} onClick={() => navigate(`/misiones/${p.id}`)}>
+            <Card key={p.id} onClick={() => navigate(`/proyectos/${p.id}`)}>
               <strong>{p.name}</strong>
               <span className={l.muted}>{p.client ?? 'Sin cliente'}</span>
               <span className={l.row}>
@@ -38,10 +38,10 @@ export function ProjectsPage() {
               <span className={l.muted}>Empieza el {fmtDate(p.startDate)}</span>
             </Card>
           ))}
-          {projects.data?.length === 0 && <p className={l.muted}>Aún no hay misiones.</p>}
+          {projects.data?.length === 0 && <p className={l.muted}>Aún no hay proyectos.</p>}
         </div>
         {creating && (
-          <Panel title="Nueva misión">
+          <Panel title="Nuevo proyecto">
             <div className={l.stack}>
               <ProjectFields value={form} onChange={setForm} />
               {error && <p className={l.error}>{error}</p>}
@@ -49,7 +49,7 @@ export function ProjectsPage() {
                 <Button
                   onClick={() =>
                     create.mutate(form, {
-                      onSuccess: (p) => navigate(`/misiones/${(p as Project).id}`),
+                      onSuccess: (p) => navigate(`/proyectos/${(p as Project).id}`),
                       onError: (e) => setError(e.message),
                     })
                   }

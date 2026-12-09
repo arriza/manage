@@ -20,7 +20,7 @@ export function ProjectDetailPage() {
   const skills = useSkills();
 
   if (project.isLoading) return <p className={l.muted}>Cargando…</p>;
-  if (!project.data) return <p className={l.error}>Misión no encontrada.</p>;
+  if (!project.data) return <p className={l.error}>Proyecto no encontrado.</p>;
   return <Detail key={project.data.id} project={project.data} skills={skills.data ?? []} />;
 }
 
@@ -47,8 +47,8 @@ function Detail({ project, skills }: { project: ProjectDetail; skills: Skill[] }
       <div className={l.pageHeader}>
         <h1>{project.name}</h1>
         <div className={l.row}>
-          <Link to="/misiones" className={l.muted}>
-            ← Misiones
+          <Link to="/proyectos" className={l.muted}>
+            ← Proyectos
           </Link>
           <Button variant="success" onClick={() => navigate('/planificacion')}>
             Ver planificación
@@ -106,7 +106,7 @@ function Detail({ project, skills }: { project: ProjectDetail; skills: Skill[] }
                 ),
               )}
               {project.tasks.length === 0 && taskEditing !== 'new' && (
-                <li className={l.muted}>Añade la primera tarea de la misión.</li>
+                <li className={l.muted}>Añade la primera tarea del proyecto.</li>
               )}
             </ul>
           </Panel>
@@ -164,7 +164,7 @@ function Detail({ project, skills }: { project: ProjectDetail; skills: Skill[] }
           </Panel>
         </div>
 
-        <Panel title="Datos de la misión">
+        <Panel title="Datos del proyecto">
           <div className={l.stack}>
             <ProjectFields
               value={form}
@@ -192,12 +192,12 @@ function Detail({ project, skills }: { project: ProjectDetail; skills: Skill[] }
               <Button
                 variant="danger"
                 onClick={() => {
-                  if (confirm(`¿Borrar la misión «${project.name}» con todas sus tareas?`)) {
-                    remove.mutate(undefined, { onSuccess: () => navigate('/misiones') });
+                  if (confirm(`¿Borrar el proyecto «${project.name}» con todas sus tareas?`)) {
+                    remove.mutate(undefined, { onSuccess: () => navigate('/proyectos') });
                   }
                 }}
               >
-                Borrar misión
+                Borrar proyecto
               </Button>
             </div>
           </div>
