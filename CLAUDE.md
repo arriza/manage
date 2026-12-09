@@ -76,9 +76,10 @@ Avisos que debe generar:
 
 - **Metáfora**: trabajadores = personajes (sprite + "stats" = habilidades); proyectos = misiones; tareas = quests; hitos = jefes; equipo asignado = party; carga = barra de energía.
 - Las "stats" representan **habilidades, nunca rendimiento**. Nada de rankings de personas.
-- Paleta limitada (unos 16 colores) definida en variables CSS. Sin degradados, sin `border-radius`, sin sombras difuminadas: bordes y sombras "escalonados" de 2 px.
+- Paleta limitada (unos 16 colores) definida en variables CSS. Sin degradados, sin `border-radius`, sin sombras difuminadas: bordes y sombras "escalonados" de `--px` (4 px).
 - `image-rendering: pixelated` y escalado en múltiplos enteros (2×, 3×, 4×) para sprites.
-- Tipografía: fuente pixel (p. ej. _Press Start 2P_) **solo** en títulos, botones y etiquetas cortas. Datos, fechas y tablas con una fuente legible.
+- Tipografía: _Press Start 2P_ **solo** en títulos, botones y etiquetas cortas; datos, fechas y tablas en _Inter_. La fuente pixel **no tiene mayúsculas acentuadas**: nunca uses `text-transform: uppercase` con ella; escribe los textos tal cual.
+- Componentes base en `apps/web/src/ui/Pixel.tsx` (Panel, Button, TextField, EnergyBar) y tokens en `apps/web/src/ui/tokens.css`. Reutilízalos antes de crear otros nuevos.
 - El Gantt: marcos y elementos decorativos pixel art, pero barras, rejilla y fechas limpias y de alto contraste.
 - Hasta la fase 6, estética **sencilla pero coherente**: usa los tokens y componentes base, sin pulir de más.
 
